@@ -7,7 +7,7 @@
 
   var STABLE_SYMBOLS = new Set(["usdt", "usdc", "dai", "usde", "fdusd", "tusd", "usdp", "pyusd", "usdd", "gusd", "frax"]);
 
-  /* CoinGecko's onchain endpoints return some numbers as strings
+  /* The pool endpoints (GeckoTerminal) return some numbers as strings
      (e.g. volume_usd.h24, price_change_percentage.h24), so every
      formatter coerces with Number() first. */
   function num(n) {
@@ -70,11 +70,24 @@
     };
   }
 
+  /* Pool objects arrive in JSON:API shape from GeckoTerminal (same format
+     as CoinGecko's onchain API). The DEX name lives in
+     relationships.dex.data.id, not in attributes — carry it onto the
+     attributes object as dex_id so renderers can use it directly. */
+  function poolAttrs(p) {
+    var a = (p && p.attributes) || {};
+    if (!a.dex_id && p && p.relationships && p.relationships.dex &&
+        p.relationships.dex.data && p.relationships.dex.data.id) {
+      a = Object.assign({}, a, { dex_id: p.relationships.dex.data.id });
+    }
+    return a;
+  }
+
   /* --- Panel 2: trending pools, ranked by 24h volume --------------------- */
   function trendingPools(data) {
     var pools = (data && data.data) || [];
     return pools
-      .map(function (p) { return p.attributes || {}; })
+      .map(poolAttrs)
       .filter(function (a) { return a.name; })
       .sort(function (a, b) {
         return (Number((b.volume_usd || {}).h24) || 0) - (Number((a.volume_usd || {}).h24) || 0);
@@ -87,7 +100,7 @@
     var pools = (data && data.data) || [];
     var cutoff = nowMs - 24 * 3600 * 1000;
     return pools
-      .map(function (p) { return p.attributes || {}; })
+      .map(poolAttrs)
       .filter(function (a) { return a.pool_created_at && Date.parse(a.pool_created_at) >= cutoff; })
       .sort(function (a, b) { return Date.parse(b.pool_created_at) - Date.parse(a.pool_created_at); })
       .slice(0, 8);

@@ -77,9 +77,13 @@
 
   <footer>
     <p>Data: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> public API
-    (Demo tier, no key required) — endpoints: <code>/coins/markets</code>, <code>/onchain/networks/solana/trending_pools</code>,
-    <code>/onchain/networks/solana/new_pools</code>, <code>/simple/price</code>, <code>/global</code>.
-    Onchain pool data is Solana network data served by CoinGecko's onchain API. Responses are cached in your browser for ~5 minutes to stay inside the free rate limit.</p>
+    (Demo tier, no key required) for markets and prices — endpoints: <code>/coins/markets</code>,
+    <code>/simple/price</code>, <code>/global</code> — and the
+    <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener">GeckoTerminal</a> public API
+    (by CoinGecko, no key required) for onchain pool data — endpoints: <code>/networks/solana/trending_pools</code>,
+    <code>/networks/solana/new_pools</code>.
+    Pool data is live Solana DEX data. (CoinGecko's own <code>/onchain/*</code> endpoints require an API key
+    for browser calls, so the pools are served by GeckoTerminal instead.) Responses are cached in your browser for ~5 minutes to stay inside the free rate limits.</p>
     <p>Solana Daily Pulse — Long Tail Hackathon · Analytics, Data &amp; Media track · December 2026. Not financial advice.</p>
   </footer>
 

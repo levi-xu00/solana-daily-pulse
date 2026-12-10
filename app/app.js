@@ -1,8 +1,12 @@
 /* Solana Daily Pulse — fetch + render.
-   Data: CoinGecko public API (Demo tier). No key needed to run.
-   To use an Analyst key later, set CONFIG.apiKey and CONFIG.tier = "pro"
-   (or keep "demo" and the key is sent as x-cg-demo-api-key).
-   NEVER hard-code a key here — put it in .env.example only as a placeholder. */
+   Data: CoinGecko public API (Demo tier) for markets/prices, and the
+   GeckoTerminal public API (by CoinGecko) for onchain pool data.
+   No key needed to run: CoinGecko's /onchain/* endpoints reject keyless
+   browser requests with HTTP 401, while GeckoTerminal serves the same
+   pool data publicly with CORS enabled.
+   To use an Analyst key later for the CoinGecko calls, set CONFIG.apiKey
+   and CONFIG.tier = "pro" (or keep "demo" and the key is sent as
+   x-cg-demo-api-key). NEVER hard-code a key here. */
 (function () {
   "use strict";
 
@@ -17,13 +21,17 @@
     ? "https://pro-api.coingecko.com/api/v3"
     : "https://api.coingecko.com/api/v3";
 
+  /* GeckoTerminal (CoinGecko's DEX data API) — free public tier, no key,
+     CORS-enabled, same JSON:API pool format as CoinGecko's onchain API. */
+  var GT_BASE = "https://api.geckoterminal.com/api/v2";
+
   var ENDPOINTS = {
-    markets: "/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=" +
+    markets: BASE + "/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=" +
       CONFIG.marketsPerPage + "&page=1&price_change_percentage=24h",
-    trending: "/onchain/networks/solana/trending_pools",
-    newPools: "/onchain/networks/solana/new_pools?page=1",
-    price: "/simple/price?ids=solana,bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true",
-    global: "/global"
+    trending: GT_BASE + "/networks/solana/trending_pools",
+    newPools: GT_BASE + "/networks/solana/new_pools?page=1",
+    price: BASE + "/simple/price?ids=solana,bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true",
+    global: BASE + "/global"
   };
 
   var CACHE_KEY = "solana-daily-pulse-v1";
@@ -68,7 +76,7 @@
 
   function setUpdated(id, ts) {
     var el = document.getElementById(id);
-    if (el) el.textContent = "Updated " + new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · Data: CoinGecko";
+    if (el) el.textContent = "Updated " + new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · Data: CoinGecko / GeckoTerminal";
   }
 
   function esc(s) {
@@ -94,7 +102,7 @@
       chain = chain.then(function () {
         if (i > 0) return wait(1200);
       }).then(function () {
-        return fetch(BASE + ENDPOINTS[k], { headers: headers() })
+        return fetch(ENDPOINTS[k], { headers: headers() })
           .then(function (res) {
             if (res.status === 429) { RATE_LIMITED = true; throw new Error("rate-limit"); }
             if (!res.ok) throw new Error("http-" + res.status);

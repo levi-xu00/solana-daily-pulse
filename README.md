@@ -5,7 +5,9 @@
 A live dashboard + auto-written daily market recap for Solana. One page, no backend,
 no build step. Open it and it tells you, in plain English, what moved on Solana today:
 which tokens pumped or dumped, which DEX pools are hot, which pools just launched —
-and a short note that reads like a morning briefing.
+and a short note that reads like a morning briefing. Market data comes from the
+CoinGecko public API; onchain pool data comes from the GeckoTerminal public API
+(CoinGecko's DEX data service).
 
 **Live demo:** https://levi-xu00.github.io/solana-daily-pulse/app/
 **Repository:** https://github.com/levi-xu00/solana-daily-pulse
@@ -16,8 +18,8 @@ and a short note that reads like a morning briefing.
 |---|---|---|
 | Market overview | `/simple/price`, `/global` | SOL / BTC / ETH prices & 24h change, total market cap, BTC dominance |
 | Top gainers & losers · Solana · 24h | `/coins/markets` (Solana ecosystem) | Which Solana tokens moved most, up and down (stablecoins excluded) |
-| Trending Solana pools | `/onchain/networks/solana/trending_pools` | Most-traded Solana DEX pools by 24h volume |
-| New pools · last 24h | `/onchain/networks/solana/new_pools` | Pools created on Solana in the last 24h, newest first |
+| Trending Solana pools | GeckoTerminal `/networks/solana/trending_pools` | Most-traded Solana DEX pools by 24h volume |
+| New pools · last 24h | GeckoTerminal `/networks/solana/new_pools` | Pools created on Solana in the last 24h, newest first |
 | Today's note | All of the above | Auto-written recap: biggest mover, biggest loser, hottest pool, newest pool — data only, no invented causes, no predictions |
 
 ## How to run
@@ -54,14 +56,21 @@ Analyst key, you can raise the rate limit in your own local copy:
 
 ## How CoinGecko API is used
 
-All data comes from the CoinGecko public API (`api.coingecko.com/api/v3`).
-The product is built around it — without CoinGecko there is no content.
+Market and price data comes from the CoinGecko public API (`api.coingecko.com/api/v3`);
+pool data comes from the GeckoTerminal public API (`api.geckoterminal.com/api/v2`).
+
+> **Why two APIs?** CoinGecko's own `/onchain/*` endpoints reject keyless
+> *browser* requests with HTTP 401 ("Requests without API key are not allowed
+> for this endpoint") — verified live. GeckoTerminal is CoinGecko's DEX data
+> service and serves the same Solana pool data (identical JSON:API format)
+> publicly, with no key and CORS enabled, so the pools panels use it instead.
+> No API key appears anywhere in this repo or in the deployed site.
 
 | Endpoint | Used for |
 |---|---|
 | `GET /coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=50&price_change_percentage=24h` | Top gainers & losers among Solana-ecosystem tokens |
-| `GET /onchain/networks/solana/trending_pools` | Trending Solana DEX pools, ranked by 24h volume |
-| `GET /onchain/networks/solana/new_pools?page=1` | Pools created recently; filtered client-side to the last 24h |
+| `GET /networks/solana/trending_pools` (GeckoTerminal) | Trending Solana DEX pools, ranked by 24h volume |
+| `GET /networks/solana/new_pools?page=1` (GeckoTerminal) | Pools created recently; filtered client-side to the last 24h |
 | `GET /simple/price?ids=solana,bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true` | SOL / BTC / ETH prices for the overview strip and the daily note |
 | `GET /global` | Total crypto market cap, 24h change, BTC dominance |
 
@@ -74,7 +83,7 @@ other panels still render and the failed one falls back to cached values.
 Solana is the subject and the data source of the whole product:
 
 - **Onchain data is Solana data.** The trending-pools and new-pools panels use
-  CoinGecko's onchain API with network id `solana` — these are real Solana DEX
+  GeckoTerminal with network id `solana` — these are real Solana DEX
   pools, trades and volumes, not generic market data.
 - **The token universe is Solana.** The movers panel is the `solana-ecosystem`
   category on CoinGecko, and SOL is the headline asset of the overview and the
@@ -82,10 +91,11 @@ Solana is the subject and the data source of the whole product:
 - **The story is a Solana story.** Every panel and every sentence of the daily
   note is about what is happening on Solana today.
 
-## Rate limits (Demo API)
+## Rate limits (free public APIs)
 
 CoinGecko's free Demo API allows roughly **5–15 calls per minute** (and a
-monthly call cap). The app stays inside that budget by design:
+monthly call cap); GeckoTerminal's public API allows about **30 calls per
+minute per IP**. The app stays inside both budgets by design:
 
 - **5 calls per full load**, one per endpoint — never more.
 - **Sequential calls with a 1.2s gap** between them (a tight burst is what
@@ -146,8 +156,9 @@ console.log(P.movers(m).gainers.map(c=>c.symbol+': '+P.fmtPct(c.price_change_per
 
 ## Attribution
 
-Data provided by [CoinGecko](https://www.coingecko.com/). This product uses the
-CoinGecko API but is not endorsed by or affiliated with CoinGecko.
+Data provided by [CoinGecko](https://www.coingecko.com/) and
+[GeckoTerminal](https://www.geckoterminal.com/). This product uses their APIs
+but is not endorsed by or affiliated with CoinGecko.
 
 ## License
 
