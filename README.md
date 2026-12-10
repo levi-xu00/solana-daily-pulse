@@ -7,8 +7,8 @@ no build step. Open it and it tells you, in plain English, what moved on Solana 
 which tokens pumped or dumped, which DEX pools are hot, which pools just launched —
 and a short note that reads like a morning briefing.
 
-<!-- PUBLISH-TIME: add the live demo link here once GitHub Pages is deployed:
-**Live demo:** https://<user>.github.io/<repo>/  -->
+**Live demo:** https://levi-xu00.github.io/solana-daily-pulse/app/
+**Repository:** https://github.com/levi-xu00/solana-daily-pulse
 
 ## What it shows
 
