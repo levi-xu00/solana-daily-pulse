@@ -109,15 +109,14 @@ minute per IP**. The app stays inside both budgets by design:
 
 ## Screenshots
 
-<!-- PUBLISH-TIME: capture real screenshots per submission-assets/screenshot-shotlist.md
-     (do not fake these), save into screenshots/, then uncomment: -->
-<!--
+Captured from the live deployment (https://levi-xu00.github.io/solana-daily-pulse/app/)
+on 2026-12-10, after the pools fix — all panels show real live data:
+
 ![Dashboard](screenshots/01-dashboard.png)
 ![Overview and movers](screenshots/02-overview-movers.png)
 ![DEX pools](screenshots/03-pools.png)
 ![Today's note](screenshots/04-daily-note.png)
 ![Mobile](screenshots/05-mobile.png)
--->
 
 ## Demo video
 
