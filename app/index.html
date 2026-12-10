@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Daily Pulse — Live Solana Market Recap</title>
+<meta name="description" content="Solana Daily Pulse: top Solana gainers & losers, trending and new DEX pools, market overview, and an auto-written daily recap — all from live CoinGecko data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Solana <span class="pulse">Daily Pulse</span></h1>
+      <p class="subtitle">What moved on Solana today — top movers, trending pools, brand-new pools, and a plain-English recap. Every number comes from live CoinGecko data.</p>
+    </div>
+    <div class="meta">
+      <button class="refresh" id="refresh-btn">Refresh data</button>
+      <div id="last-updated" style="margin-top:8px">Loading…</div>
+    </div>
+  </header>
+
+  <div class="notice" id="notice" role="alert"></div>
+
+  <section class="overview" id="overview" aria-label="Market overview">
+    <div class="stat"><div class="label">SOL price</div><div class="value loading">Loading</div></div>
+    <div class="stat"><div class="label">BTC price</div><div class="value loading">Loading</div></div>
+    <div class="stat"><div class="label">ETH price</div><div class="value loading">Loading</div></div>
+    <div class="stat"><div class="label">Total market cap</div><div class="value loading">Loading</div></div>
+    <div class="stat"><div class="label">BTC dominance</div><div class="value loading">Loading</div></div>
+  </section>
+
+  <div class="grid">
+
+    <section class="panel wide" aria-label="Daily note">
+      <h2>📰 Today's note</h2>
+      <p class="hint">Auto-written from today's live data — describes what moved, never why, never a prediction.</p>
+      <div class="note-body" id="daily-note"><p class="loading">Writing today's note from live data</p></div>
+    </section>
+
+    <section class="panel" aria-label="Top gainers">
+      <h2>🚀 Top gainers · Solana · 24h</h2>
+      <p class="hint">Solana-ecosystem tokens, ranked by 24h price change. Stablecoins excluded.</p>
+      <table><tbody id="gainers-body"><tr><td class="loading">Loading</td></tr></tbody></table>
+      <div class="updated" id="gainers-updated"></div>
+    </section>
+
+    <section class="panel" aria-label="Top losers">
+      <h2>📉 Top losers · Solana · 24h</h2>
+      <p class="hint">Same universe, biggest 24h drops.</p>
+      <table><tbody id="losers-body"><tr><td class="loading">Loading</td></tr></tbody></table>
+      <div class="updated" id="losers-updated"></div>
+    </section>
+
+    <section class="panel" aria-label="Trending pools">
+      <h2>🔥 Trending Solana pools</h2>
+      <p class="hint">Most-traded pools on Solana DEXs right now, by 24h volume.</p>
+      <table>
+        <thead><tr><th>Pool</th><th class="num">24h volume</th><th class="num">24h</th></tr></thead>
+        <tbody id="trending-body"><tr><td class="loading" colspan="3">Loading</td></tr></tbody>
+      </table>
+      <div class="updated" id="trending-updated"></div>
+    </section>
+
+    <section class="panel" aria-label="New pools">
+      <h2>✨ New pools · last 24h</h2>
+      <p class="hint">Pools created on Solana in the last 24 hours, newest first.</p>
+      <table>
+        <thead><tr><th>Pool</th><th class="num">Created</th><th class="num">Reserves</th></tr></thead>
+        <tbody id="newpools-body"><tr><td class="loading" colspan="3">Loading</td></tr></tbody>
+      </table>
+      <div class="updated" id="newpools-updated"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Data: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> public API
+    (Demo tier, no key required) — endpoints: <code>/coins/markets</code>, <code>/onchain/networks/solana/trending_pools</code>,
+    <code>/onchain/networks/solana/new_pools</code>, <code>/simple/price</code>, <code>/global</code>.
+    Onchain pool data is Solana network data served by CoinGecko's onchain API. Responses are cached in your browser for ~5 minutes to stay inside the free rate limit.</p>
+    <p>Solana Daily Pulse — Long Tail Hackathon · Analytics, Data &amp; Media track · December 2026. Not financial advice.</p>
+  </footer>
+
+</div>
+<script src="pulse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
