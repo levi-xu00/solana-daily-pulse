@@ -120,9 +120,7 @@ on 2026-12-10, after the pools fix — all panels show real live data:
 
 ## Demo video
 
-<!-- PUBLISH-TIME: record a ≤3 min walkthrough (script: demo-video-script.md),
-     upload to YouTube / Loom (unlisted is fine), then replace this line:
-**Watch the 3-minute demo:** <link> -->
+[Watch the 2-minute demo](https://github.com/levi-xu00/solana-daily-pulse/releases/download/demo-v1/demo-video-real.mp4) (TTS narration)
 
 ## Project structure
 
